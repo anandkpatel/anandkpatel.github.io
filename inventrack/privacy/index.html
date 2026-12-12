@@ -111,15 +111,15 @@
     <section class="hero">
       <div class="eyebrow">Inventrack Privacy Policy</div>
       <h1>How Inventrack currently handles your data</h1>
-      <p class="updated">Last updated: June 5, 2026</p>
+      <p class="updated">Last updated: December 12, 2026</p>
     </section>
 
     <section class="content">
       <p>
         This Privacy Policy explains how <strong>Inventrack</strong> handles information when you use the app.
-        Inventrack is a local-first household inventory app with account access, optional cloud backup, and optional
-        receipt import. The app helps you manage household inventory and shopping lists while keeping user review in
-        the flow before receipt items are added.
+        Inventrack is a local-first household inventory app with account access, shared household cloud sync, optional
+        receipt import, voice item entry, QR location labels, and local low-stock reminders. The app helps you manage
+        household inventory and shopping lists while keeping user review in the flow before receipt items are added.
       </p>
 
       <h2>Who operates Inventrack</h2>
@@ -138,39 +138,47 @@
       <ul>
         <li>your email address and account identifier for sign-in</li>
         <li>your cloud profile and household identifier</li>
-        <li>inventory and shopping-list records when cloud backup is enabled</li>
-        <li>receipt images and extracted receipt text when you choose to scan or select a receipt for OCR import</li>
+        <li>household membership and invitations sent to email addresses you choose</li>
+        <li>inventory, storage-location, and shopping-list records when household cloud sync is enabled</li>
+        <li>receipt images, extracted receipt text, and parsed item details when you choose receipt import</li>
+        <li>a speech transcript while you use voice item entry; the transcript is saved as inventory data only if you choose to add it</li>
       </ul>
 
       <h2>Where your information is stored</h2>
       <p>
         Inventory and shopping-list information is stored locally on your device using the app's on-device database.
-        Inventrack uses Supabase for email/password authentication, profile setup, and cloud backup/restore.
-        When cloud backup is enabled, inventory and shopping-list records are stored in Supabase for your signed-in
-        household.
+        Inventrack uses Supabase for email/password authentication, profile setup, household membership, and cloud sync.
+        When cloud sharing is enabled, inventory, storage locations, and shopping-list records are stored in Supabase
+        for your household and are visible to its members. Each member uses their own account. Household owners can
+        invite people by email, remove a member's cloud access, and transfer ownership.
       </p>
 
       <h2>Information sent off your device</h2>
       <p>Inventrack may send information off your device in these cases:</p>
       <ul>
         <li>account sign-in and profile setup use Supabase</li>
-        <li>cloud backup and restore send inventory and shopping-list records to Supabase</li>
-        <li>receipt scanning sends the selected receipt image to a Supabase Edge Function, which uses Google Cloud Vision to extract receipt text</li>
+        <li>household cloud sync sends inventory, storage-location, and shopping-list records to Supabase, where household members can access them</li>
+        <li>household invitations send the invited email address to Supabase Auth and store the invitation status in Supabase</li>
+        <li>receipt scanning sends the selected receipt image to a Supabase Edge Function; Google Cloud Vision extracts text, and OpenAI may process that text to identify likely purchased items for your review</li>
+        <li>voice item entry captures audio for speech recognition by the service provided by your device platform. Depending on your device and settings, audio may be sent to that provider for processing. Inventrack does not save audio recordings; the recognized transcript is used to prepare an editable item draft</li>
       </ul>
       <p>
-        The app does not currently include analytics SDKs, advertising SDKs, third-party tracking, or push
-        notifications. Receipt images and extracted text are used to support receipt import. The app shows parsed
+        The app does not currently include analytics SDKs, advertising SDKs, or third-party tracking. Low-stock
+        reminders are scheduled locally on your device and are not remote push notifications. Receipt images and
+        extracted text are used to support receipt import. The app shows parsed
         receipt rows for review before adding selected items to inventory.
       </p>
 
       <h2>Permissions</h2>
       <p>Inventrack may request:</p>
       <ul>
-        <li>camera access so you can scan a receipt</li>
+        <li>camera access so you can scan a receipt or a QR code on a storage-location label</li>
         <li>photo library access so you can select a receipt image</li>
+        <li>microphone and speech-recognition access when you choose voice item entry</li>
+        <li>notification permission if you choose to enable local low-stock reminders</li>
       </ul>
       <p>
-        Inventrack does not request contacts, location, or tracking permission for the current release.
+        Inventrack does not request contacts, device location, or tracking permission for the current release.
       </p>
 
       <h2>How your information is used</h2>
@@ -182,24 +190,29 @@
         <li>managing your shopping list</li>
         <li>personalizing the app with your local display name</li>
         <li>signing you in to your account</li>
-        <li>backing up or restoring your household inventory when cloud backup is enabled</li>
-        <li>extracting receipt text so you can review and import purchased items</li>
+        <li>backing up or restoring household inventory when cloud sync is enabled</li>
+        <li>sharing inventory, storage-location, and shopping-list updates with household members when cloud sync is enabled</li>
+        <li>extracting receipt text and identifying likely purchased items so you can review and import them</li>
+        <li>turning voice commands into editable inventory drafts</li>
+        <li>sending local low-stock reminders at the time you choose</li>
       </ul>
 
       <h2>Data retention</h2>
       <p>
         Local data stays on your device unless you delete it inside the app, delete your account, or remove the app
         from the device. Cloud account, profile, household, inventory, and shopping-list records are retained while
-        your Inventrack account remains active.
+        the account and household remain active. Removing a member ends their cloud access, but cannot remotely erase
+        data already stored on their device.
       </p>
       <p>
-        If you delete your account in the app, Inventrack deletes your Supabase account and cloud data associated with
-        that account, and clears local inventory data on the device.
+        A household owner must transfer ownership or remove other members before deleting their account. Deleting the
+        only remaining owner's account deletes that household's cloud data. Account deletion also clears local
+        inventory data on the device where deletion is performed.
       </p>
       <p>Please note:</p>
       <ul>
         <li>deleting an item or shopping-list entry inside the app removes it from active use in the app</li>
-        <li>uninstalling the app may delete locally stored app data from the device</li>
+        <li>uninstalling the app may delete locally stored app data on the device</li>
         <li>if the device is lost, reset, or damaged, locally stored data may be lost unless you have a cloud backup</li>
       </ul>
 
@@ -213,8 +226,9 @@
         <li>deleting your account from the Profile tab</li>
       </ul>
       <p>
-        Deleting your account is intended to permanently delete your Inventrack account, cloud profile, cloud backup
-        data, and local inventory data on the current device.
+        Deleting your account permanently deletes your Inventrack account and local inventory data on the current
+        device. Household cloud data is retained for remaining members after ownership is transferred; if you are the
+        only household member, deleting your account deletes that household's cloud data.
       </p>
 
       <h2>Children's privacy</h2>
@@ -226,14 +240,14 @@
       <h2>Changes to this Privacy Policy</h2>
       <p>
         This Privacy Policy may be updated as the app changes. If future versions add features such as analytics,
-        crash reporting, notifications, shared households, or additional import tools, this document will be updated to
+        crash reporting, notifications, or additional import tools, this document will be updated to
         reflect those changes before or with release.
       </p>
 
       <h2>Contact</h2>
       <p>
-        If you have questions about this Privacy Policy, you can currently contact Anand through the public GitHub
-        profile at <a href="https://github.com/anandkpatel">github.com/anandkpatel</a>.
+        For support or privacy questions, email Anand at
+        <a href="mailto:akp98259@gmail.com">akp98259@gmail.com</a>.
       </p>
     </section>
   </main>
